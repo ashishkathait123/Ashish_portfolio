@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============ Meta ============ -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashish Kathait — MERN / Full Stack Developer</title>
+  <meta name="title" content="Ashish Kathait — MERN / Full Stack Developer">
+  <meta name="description" content="Portfolio of Ashish Kathait — MERN / Full Stack Developer. Projects, experience, and contact.">
+  <meta name="keywords" content="Ashish Kathait, MERN, React, Node.js, Frontend, Portfolio, Web Developer, Uttarakhand">
+  <meta name="author" content="Ashish Kathait">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashish Kathait — MERN / Full Stack Developer">
+  <meta property="og:description" content="Building fast, scalable web apps with React, Node.js, Express, MongoDB.">
+  <meta property="og:image" content="">
+  <meta property="og:url" content="/">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- ============ Fonts & Icons ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- AOS (Animate on Scroll) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+
+  <!-- ============ Styles ============ -->
+  <style>
+    :root{
+      --bg: #0b1324;           /* deep night */
+      --panel: #111a32;        /* cards */
+      --text: #e5e7eb;         /* base text */
+      --muted: #9ba3b4;        /* muted text */
+      --accent: #00e278;       /* neon green */
+      --accent-2:#15c4ff;      /* mint blue */
+      --stroke: #1f2a44;       /* borders */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(0,226,120,.08), transparent 50%),
+                  radial-gradient(800px 400px at 10% 10%, rgba(21,196,255,.08), transparent 40%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{opacity:.9}
+    img{max-width:100%; display:block}
+
+    /* Layout */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,19,36,.8), rgba(11,19,36,.4));
+      border-bottom:1px solid var(--stroke);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand .tag{color:var(--accent)} .brand .slash{color:var(--accent-2)}
+    .nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0}
+    .nav a{color:var(--text); padding:8px 10px; border-radius:10px}
+    .nav a:hover{background:rgba(255,255,255,.04)}
+    .theme-toggle{border:1px solid var(--stroke); background:transparent; color:var(--text); padding:8px 12px; border-radius:12px; cursor:pointer}
+
+    /* Hero */
+    #hero{padding:72px 0 32px}
+    .hero-wrap{display:grid; grid-template-columns: 1.2fr .8fr; gap:32px; align-items:center}
+    @media (max-width:900px){ .hero-wrap{grid-template-columns:1fr} }
+    .title{font-size:clamp(30px, 4.6vw, 56px); line-height:1.1; margin:6px 0 10px; font-weight:800}
+    .title .accent{background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .tagline{color:var(--muted); max-width:62ch}
+    .cta{display:flex; gap:14px; margin-top:22px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px;
+      border-radius:12px; border:1px solid var(--stroke); color:var(--text); cursor:pointer;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn.primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#0b1222; border-color:transparent; font-weight:700}
+    .btn:hover{transform:translateY(-1px); box-shadow: var(--shadow)}
+    .socials{display:flex; gap:12px; margin-top:18px}
+    .socials a{display:grid; place-items:center; width:40px; height:40px; border-radius:10px; border:1px solid var(--stroke)}
+    .portrait{
+      position:relative; overflow:hidden; border-radius:20px; border:1px solid var(--stroke);
+      background: radial-gradient(600px 200px at 20% 10%, rgba(0,226,120,.15), transparent 40%),
+                  radial-gradient(400px 200px at 80% 90%, rgba(21,196,255,.15), transparent 35%),
+                  linear-gradient(180deg, #0f1830, #0c1428);
+      aspect-ratio: 1/1; min-height: 320px;
+    }
+    .portrait::after{
+      content:""; position:absolute; inset:0; background:
+        radial-gradient(220px 120px at 60% 30%, rgba(255,255,255,.06), transparent 40%),
+        radial-gradient(180px 120px at 40% 60%, rgba(255,255,255,.06), transparent 45%);
+      mix-blend-mode: overlay;
+    }
+    .hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px}
+    .stat{border:1px solid var(--stroke); border-radius:14px; padding:12px; text-align:center; background:rgba(255,255,255,.02)}
+    .stat h3{margin:0; font-size:22px}
+    .stat p{margin:4px 0 0; color:var(--muted); font-size:13px}
+
+    /* Section */
+    section{padding:64px 0}
+    .section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px}
+    .section-head h2{margin:0; font-size:clamp(22px, 2.6vw, 32px)}
+    .section-sub{color:var(--muted); margin:6px 0 0}
+
+    /* Cards Grid */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid var(--stroke); border-radius:var(--radius); padding:18px}
+    .shadow{box-shadow: var(--shadow)}
+
+    /* About */
+    .about{display:grid; grid-template-columns: .9fr 1.1fr; gap:22px}
+    @media (max-width:900px){ .about{grid-template-columns:1fr} }
+
+    /* Skills */
+    .skills{grid-column: span 12}
+    .skills .skill-grid{display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:12px}
+    @media (max-width:900px){ .skills .skill-grid{grid-template-columns: repeat(3,1fr)} }
+    .chip{
+      border:1px solid var(--stroke); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,.02); font-size:14px; color:var(--text);
+      transition: transform .12s ease, border-color .2s ease;
+    }
+    .chip:hover{transform: translateY(-2px); border-color: rgba(0,226,120,.5)}
+    .chip i{color:var(--accent)}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:26px}
+    .timeline::before{content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(var(--accent), var(--accent-2))}
+    .tl-item{position:relative; margin:0 0 18px}
+    .tl-item::before{content:""; position:absolute; left:-2px; top:6px; width:12px; height:12px; border-radius:999px; background:var(--accent); box-shadow:0 0 0 4px rgba(0,226,120,.18)}
+    .role{font-weight:700}
+    .company{color:var(--muted)}
+    .note{color:var(--muted); font-size:14px}
+
+    /* Projects */
+    .projects .p-grid{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px}
+    @media (max-width:1000px){ .projects .p-grid{grid-template-columns: repeat(2,1fr)} }
+    @media (max-width:640px){ .projects .p-grid{grid-template-columns: 1fr} }
+    .p-card{position:relative; overflow:hidden}
+    .p-card .top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .p-card .stacks{color:var(--muted); font-size:13px; margin-top:4px}
+    .p-card .banner{margin-top:12px; border-radius:12px; border:1px solid var(--stroke); aspect-ratio: 16/9; background:
+      radial-gradient(400px 200px at 30% 20%, rgba(0,226,120,.12), transparent 40%),
+      radial-gradient(300px 160px at 80% 80%, rgba(21,196,255,.12), transparent 40%),
+      #0e1831;}
+    .p-card .links{display:flex; gap:10px; margin-top:10px}
+    .badge{display:inline-block; font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--stroke); color:var(--text)}
+
+    /* Education / Achievements list */
+    .listy{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width:800px){ .listy{grid-template-columns:1fr} }
+    .li{border:1px solid var(--stroke); border-radius:12px; padding:12px; background:rgba(255,255,255,.02)}
+
+    /* Contact */
+    .contact .box{display:grid; grid-template-columns: 1.1fr .9fr; gap:18px}
+    @media (max-width:900px){ .contact .box{grid-template-columns:1fr} }
+    .input{width:100%; padding:12px 14px; border-radius:12px; background:#0c1530; border:1px solid var(--stroke); color:var(--text)}
+    textarea.input{min-height:140px; resize:vertical}
+
+    /* Footer */
+    footer{border-top:1px solid var(--stroke); padding:26px 0; color:var(--muted); text-align:center}
+    .top-btn{position:fixed; right:18px; bottom:18px; width:44px; height:44px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#061022; border:none; cursor:pointer; box-shadow: var(--shadow); opacity:0; transform: translateY(10px); transition: all .2s ease}
+    .top-btn.show{opacity:1; transform: translateY(0)}
+  </style>
+</head>
+<body>
+
+  <!-- ================= Header ================= -->
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="logo">
+        <span class="tag">&lt;</span><span>Ashish</span>&nbsp;<span class="slash">Kathait</span><span class="tag">/&gt;</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+    </div>
+  </header>
+
+  <!-- ================= Hero ================= -->
+  <section id="hero">
+    <div class="container hero-wrap">
+      <div>
+        <p class="badge" data-aos="fade-up">MERN / Full Stack Developer</p>
+        <h1 class="title" data-aos="fade-up" data-aos-delay="60">
+          Hi, I'm <span class="accent">Ashish Kathait</span>.
+        </h1>
+        <p class="tagline" data-aos="fade-up" data-aos-delay="120">
+          I build fast, elegant, and scalable web apps using <b>React</b>, <b>Node.js</b>, <b>Express</b>, and <b>MongoDB</b>. I care deeply about performance, UX, and clean code.
+        </p>
+        <div class="cta" data-aos="fade-up" data-aos-delay="180">
+          <a class="btn primary" href="#contact"><i class="bi bi-envelope"></i> Hire Me</a>
+          <a class="btn" href="tel:+918192812557"><i class="bi bi-telephone"></i> +91 81928 12557</a>
+          <a class="btn" href="mailto:ashish2kathait@gmail.com"><i class="bi bi-send"></i> Email</a>
+        </div>
+        <div class="socials" data-aos="fade-up" data-aos-delay="220" aria-label="social links">
+          <a href="https://github.com/ashishkathait123" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/ashish-kathait-84a462282/" target="_blank" rel="noopener" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="260">
+          <div class="stat"><h3>1+ yrs</h3><p>Professional exp.</p></div>
+          <div class="stat"><h3>20+</h3><p>Live projects</p></div>
+          <div class="stat"><h3>MERN</h3><p>End-to-end delivery</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="portrait shadow" data-aos="zoom-in" aria-label="profile decorative image">
+            <img src="assets/images/my_pic.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= About ================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About Me</h2>
+        <p class="section-sub">Hindolakhal, Tehri Garhwal · Uttarakhand</p>
+      </div>
+      <div class="about">
+        <div class="card shadow">
+          <h3>Who I Am</h3>
+          <p>
+            Full-stack developer specializing in the <b>MERN</b> stack. I’ve delivered HR dashboards, e-commerce,
+            booking platforms, university portals, and real-time apps with OTP and payment flows.
+          </p>
+          <p>
+            I love transforming fuzzy requirements into clean, maintainable systems — with a strong
+            emphasis on <b>performance</b>, <b>DX</b>, and <b>delightful UX</b>.
+          </p>
+          <p class="note"><i class="bi bi-geo"></i> Open to remote roles & onsite opportunities.</p>
+        </div>
+        <div class="card">
+          <h3>Quick Highlights</h3>
+          <ul>
+            <li>Agile delivery with thoughtful component design</li>
+            <li>REST API design, DB modeling, and infra basics</li>
+            <li>Payments (Razorpay), Auth (OTP), and real-time (Agora RTC)</li>
+            <li>SEO-friendly frontends with modern tooling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Skills ================= -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p class="section-sub">Tech I use regularly</p>
+      </div>
+
+      <div class="grid skills" data-aos="fade-up">
+        <div class="card" style="grid-column: span 12;">
+          <h3>Frontend</h3>
+          <div class="skill-grid" style="margin-top:10px">
+            <div class="chip"><i class="bi bi-braces"></i> HTML5</div>
+            <div class="chip"><i class="bi bi-palette"></i> CSS3</div>
+            <div class="chip"><i class="bi bi-lightning-charge"></i> JavaScript (ES6+)</div>
+            <div class="chip"><i class="bi bi-react"></i> React.js</div>
+            <div class="chip"><i class="bi bi-bootstrap"></i> Bootstrap</div>
+            <div class="chip"><i class="bi bi-layers"></i> Tailwind CSS</div>
+          </div>
+          <h3 style="margin-top:18px">Backend</h3>
+          <div class="skill-grid" style="margin-top:10px">
+            <div class="chip"><i class="bi bi-cpu"></i> Node.js</div>
+            <div class="chip"><i class="bi bi-diagram-3"></i> Express.js</div>
+            <div class="chip"><i class="bi bi-database"></i> MongoDB</div>
+            <div class="chip"><i class="bi bi-gear"></i> REST APIs</div>
+            <div class="chip"><i class="bi bi-cash-coin"></i> Razorpay</div>
+            <div class="chip"><i class="bi bi-cash-coin"></i> PHP</div>
+            <div class="chip"><i class="bi bi-camera-video"></i> Agora RTC</div>
+          </div>
+          <h3 style="margin-top:18px">Tools & Practices</h3>
+          <div class="skill-grid" style="margin-top:10px">
+            <div class="chip"><i class="bi bi-git"></i> Git & GitHub</div>
+            <div class="chip"><i class="bi bi-collection"></i> Postman</div>
+            <div class="chip"><i class="bi bi-code-slash"></i> VS Code</div>
+            <div class="chip"><i class="bi bi-check2-square"></i> ESLint / Prettier</div>
+            <div class="chip"><i class="bi bi-kanban"></i> Agile / Scrum</div>
+            <div class="chip"><i class="bi bi-bar-chart"></i> TDD (basics)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Experience ================= -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <h2>Professional Experience</h2>
+        <p class="section-sub">Full-time · Internships · Freelance</p>
+      </div>
+
+      <div class="card shadow timeline" data-aos="fade-up">
+        <div class="tl-item">
+          <div class="role">Full-Stack Developer — <a href="#" aria-disabled="true">GrandeurNet</a></div>
+          <div class="company">Feb 14, 2025 — Present</div>
+          <ul class="note">
+            <li><b>bedwoodfurnishing.com</b> — React + Tailwind, PHP backend, MySQL, SEO-friendly furniture e-commerce.</li>
+            <li><b>craftedvacays.com</b> — Next.js + Tailwind, travel booking with PHP/MySQL admin panel.</li>
+            <li><b>experthometutorsacademy.com</b> — Core PHP CMS with Razorpay integration.</li>
+            <li><b>zoombites.in</b> — Food delivery with OTP login, real-time order updates, Razorpay.</li>
+            <li><b>imadinstitute.in</b> — University portal in core PHP with student/admin panels.</li>
+            <li><b>lawyers10on10.com</b> — React + Tailwind, Node.js backend, Agora RTC (video/voice/chat), MongoDB.</li>
+            <li><b>Mountain Chain</b> (in dev) — React + Node.js + MongoDB sales & booking suite (Sembark-like).</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="role">MERN Stack Developer — Pearl Organisation, Dehradun</div>
+          <div class="company">Oct 2024 — Present</div>
+          <div class="note">Building and maintaining MERN apps, REST APIs, and UI/UX integrations.</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="role">Junior Full-Stack Developer — ColoredCow, Tehri Garhwal</div>
+          <div class="company">May 2024 — Oct 2024</div>
+          <ul class="note">
+            <li>Hiring dashboard with real-time pipeline for HR.</li>
+            <li>SankalpTaru API integrations (BoB & Philips), 50k+ trees orchestrated.</li>
+            <li>Email templating & personalization; improved engagement ~30%.</li>
+            <li>DB refactors leading to ~4% perf improvement.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="role">Full-Stack Developer Intern — ColoredCow</div>
+          <div class="company">Nov 2023 — May 2024</div>
+          <div class="note">ERP for THDC IHET; MERN services for seamless UX.</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="role">Front-End Developer — Suven Consultants & Technology</div>
+          <div class="company">Aug 2023 — Sep 2023</div>
+          <div class="note">Built a music streaming UI in HTML5/CSS3/JS; collaborated on API integration.</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="role">Web Developer Intern — CodeClause</div>
+          <div class="company">Aug 2023 — Sep 2023</div>
+          <div class="note">Responsive landing page & URL Shortener using HTML, CSS, JS, Express.js.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Projects ================= -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <p class="section-sub">A mix of client work and core builds</p>
+      </div>
+
+      <div class="p-grid" data-aos="fade-up">
+        <div class="card p-card shadow">
+          <div class="top">
+            <div>
+              <h3>Hiring Dashboard (ColoredCow)</h3>
+              <div class="stacks">React · Node.js · Express · MongoDB</div>
+            </div>
+            <span class="badge">Dashboard</span>
+          </div>
+          <div class="banner">
+            <img src="assets/images/projects/hiring.png" alt="">
+          </div>
+          <p class="note" style="margin-top:8px">
+            Real-time candidate pipeline, filters, role-based access, and analytics widgets.
+          </p>
+        </div>
+
+        <div class="card p-card shadow">
+          <div class="top">
+            <div>
+              <h3>Lawyers10on10</h3>
+              <div class="stacks">React · Tailwind · Node.js · MongoDB · AgoraRTC</div>
+            </div>
+            <span class="badge">Consultancy</span>
+          </div>
+          <div class="banner">
+            <img src="assets/images/projects/lawyer.png" alt="">
+          </div>
+          <div class="links">
+            <a class="btn" href="https://lawyers10on10.com" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i> Visit</a>
+          </div>
+          <p class="note" style="margin-top:8px">
+            Law consultancy dashboard with video/voice/chat, scheduling, payments.
+          </p>
+        </div>
+<div class="card p-card shadow">
+          <div class="top">
+            <div>
+              <h3>Mountain Chain (In Progress)</h3>
+              <div class="stacks">React · Node.js · MongoDB</div>
+            </div>
+            <span class="badge">SaaS</span>
+          </div>
+          <div class="banner">
+            <img src="assets/images/projects/mount.png" alt="">
+          </div>
+          <p class="note" style="margin-top:8px">
+            Sales, booking & accounts management suite for tour operators (Sembark-like).
+          </p>
+        </div>
+        <div class="card p-card shadow">
+          <div class="top">
+            <div>
+              <h3>experthometutorsacademy</h3>
+              <div class="stacks">PHP· MySQL</div>
+            </div>
+            <span class="badge">Backend</span>
+          </div>
+          <div class="banner">
+            <img src="assets/images/projects/exp.png" alt="">
+          </div>
+          <div class="links">
+            <a class="btn" href="https://www.experthometutorsacademy.com/" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i> Visit</a>
+          </div>
+          <p class="note" style="margin-top:8px">
+            Minimal backend service for short links with redirects and basic analytics hooks.
+          </p>
+        </div>
+
+        <div class="card p-card shadow">
+          <div class="top">
+            <div>
+              <h3>ZoomBites</h3>
+              <div class="stacks">Core PHP · Razorpay · Realtime</div>
+            </div>
+            <span class="badge">Food Delivery</span>
+          </div>
+          <div class="banner">
+            <img src="assets/images/projects/zoom.png" alt="">
+          </div>
+          <div class="links">
+            <a class="btn" href="https://zoombites.in/" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i> Visit</a>
+          </div>
+          <p class="note" style="margin-top:8px">
+            OTP login, live order tracking, payment integration for a local delivery app.
+          </p>
+        </div>
+
+        <div class="card p-card shadow">
+          <div class="top">
+            <div>
+              <h3>CraftedVacays</h3>
+              <div class="stacks">Next.js · Tailwind · PHP · MySQL</div>
+            </div>
+            <span class="badge">Travel</span>
+          </div>
+          <div class="banner">
+            <img src="assets/images/projects/craft.png" alt="">
+          </div>
+            <div class="links">
+                <a class="btn" href="https://craftedvacays.com/" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i> Visit</a>
+          <p class="note" style="margin-top:8px">
+            Travel booking system with an admin panel for itinerary and inventory management.
+          </p>
+        </div>
+
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Education & Achievements ================= -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head">
+        <h2>Education & Achievements</h2>
+      </div>
+
+      <div class="listy" data-aos="fade-up">
+        <div class="li">
+          <h3>THDC Institute of Hydropower Engg. & Tech (2021–2024)</h3>
+          <p class="note">B.Tech in Computer Science Engineering — 70.01%</p>
+        </div>
+        <div class="li">
+          <h3>Govt. Polytechnic Srinagar Garhwal (2018–2021)</h3>
+          <p class="note">Diploma in Electrical Engineering — 85.02%</p>
+        </div>
+        <div class="li">
+          <h3>Uttarakhand Open University Haldwani (2019–2022)</h3>
+          <p class="note">B.A. — 58.5%</p>
+        </div>
+        <div class="li">
+          <h3>Awards & Activities</h3>
+          <ul class="note" style="margin:0; padding-left:18px">
+            <li>NCC “B” & “C” Certificates (Alpha Grade)</li>
+            <li>Army Attachment Camp (2019) with Regular Army</li>
+            <li>COVID-19 volunteer work with Uttarakhand Police; Swachh Bharat awareness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Contact ================= -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Get In Touch</h2>
+        <p class="section-sub">Let’s discuss your project or role</p>
+      </div>
+
+      <div class="box">
+        <div class="card shadow">
+          <h3>Contact Details</h3>
+          <p><i class="bi bi-geo-alt"></i> Hindolakhal, Tehri Garhwal, Uttarakhand</p>
+          <p><i class="bi bi-telephone"></i> <a href="tel:+918192812557">+91 81928 12557</a></p>
+          <p><i class="bi bi-envelope"></i> <a href="mailto:ashish2kathait@gmail.com">ashish2kathait@gmail.com</a></p>
+          <div class="cta" style="margin-top:10px">
+            <a class="btn primary" href="mailto:ashish2kathait@gmail.com"><i class="bi bi-send"></i> Email Me</a>
+            <a class="btn" href="https://github.com/ashishkathait123" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/ashish-kathait-84a462282/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
+
+        <form class="card" onsubmit="sendForm(event)">
+          <h3>Quick Message</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+            <input class="input" placeholder="Your name" id="name" required/>
+            <input class="input" placeholder="Your email" id="email" type="email" required/>
+          </div>
+          <input class="input" placeholder="Subject" id="subject" style="margin-top:10px" required/>
+          <textarea class="input" placeholder="Your message" id="message" style="margin-top:10px" required></textarea>
+          <button class="btn primary" style="margin-top:12px"><i class="bi bi-rocket-takeoff"></i> Send</button>
+          <p id="formStatus" class="note" style="margin-top:8px"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Ashish Kathait · Built with HTML, CSS & a dash of JS</p>
+    </div>
+  </footer>
+
+  <button class="top-btn" id="backTop" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- ============ Scripts ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // AOS
+    AOS.init({ once:true, duration:700, easing:"ease-out-cubic" });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Back to top
+    const topBtn = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) topBtn.classList.add('show'); else topBtn.classList.remove('show');
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Theme (simple invert for demo)
+    const toggle = document.getElementById('themeToggle');
+    let dark = true;
+    toggle.addEventListener('click', () => {
+      dark = !dark;
+      document.documentElement.style.setProperty('--bg', dark ? '#0b1324' : '#f7f8fb');
+      document.documentElement.style.setProperty('--panel', dark ? '#111a32' : '#ffffff');
+      document.documentElement.style.setProperty('--text', dark ? '#e5e7eb' : '#0b1222');
+      document.documentElement.style.setProperty('--muted', dark ? '#9ba3b4' : '#4b5563');
+      document.documentElement.style.setProperty('--stroke', dark ? '#1f2a44' : '#e5e7eb');
+      toggle.innerHTML = dark ? '<i class="bi bi-moon-stars"></i>' : '<i class="bi bi-brightness-high"></i>';
+    });
+
+    // Simple form handler (no backend): opens mailto and shows status
+    function sendForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const mailto = `mailto:ashish2kathait@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+        `Hi Ashish,\n\n${message}\n\n— ${name} (${email})`
+      )}`;
+      document.getElementById('formStatus').textContent = 'Opening your email client...';
+      window.location.href = mailto;
+      setTimeout(()=>{ document.getElementById('formStatus').textContent = 'If your email client did not open, email me at ashish2kathait@gmail.com'; }, 1200);
+    }
+  </script>
+</body>
+</html>
